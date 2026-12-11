@@ -1,0 +1,74 @@
+/* cuteshell: cutecore Firefox pages (new tab, home, blank). Installed by scripts/theme.py. */
+
+@-moz-document url("about:newtab"), url("about:home"), url("about:blank"), url("about:privatebrowsing") {
+    :root,
+    body {
+        --newtab-background-color: transparent !important;
+        --newtab-background-color-secondary: #fffafd !important;
+        --newtab-text-primary-color: #7a4f86 !important;
+        --newtab-primary-action-background: #ef9fc2 !important;
+        background: linear-gradient(180deg, #a9a6e6 0%, #c4b3ec 35%, #f2c4de 75%, #f9dbe8 100%) fixed !important;
+        color: #7a4f86 !important;
+        font-family: "Quicksand", sans-serif !important;
+    }
+
+    /* the search box: a white pill with a stitched lilac outline */
+    .search-handoff-button,
+    .search-inner-wrapper input,
+    .search-wrapper input {
+        background-color: #fffafd !important;
+        border: 2px dashed #c99bd4 !important;
+        border-radius: 999px !important;
+        box-shadow: none !important;
+        color: #7a4f86 !important;
+    }
+
+    /* shortcut tiles: little clouds */
+    .top-site-outer .tile {
+        background: #fffafd !important;
+        border: 2px solid #e3c6e4 !important;
+        border-radius: 22px !important;
+        box-shadow: none !important;
+        transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    }
+
+    .top-site-outer:hover .tile {
+        background: #fbd6e7 !important;
+        transform: scale(1.06);
+    }
+
+    .top-site-outer .title {
+        color: #7a4f86 !important;
+        font-family: "Fredoka", sans-serif !important;
+    }
+
+    .card-outer,
+    .ds-card {
+        background: #fffafd !important;
+        border: 2px solid #e3c6e4 !important;
+        border-radius: 22px !important;
+    }
+}
+
+/* every website: cutecore touches that never move a layout (selection, scrollbars, caret,
+   checkboxes, focus rings). Whole-page colours come from Dark Reader with
+   extras/firefox/darkreader-cutecore.json. */
+@-moz-document regexp("https?://.*"), regexp("file://.*") {
+    :root {
+        accent-color: #ef9fc2 !important;
+    }
+
+    * {
+        scrollbar-color: #d9b8de #fdeef6 !important;
+        caret-color: #c07aa6 !important;
+    }
+
+    ::selection {
+        background-color: #fbd6e7 !important;
+        color: #7a4f86 !important;
+    }
+
+    :focus-visible {
+        outline-color: #ef9fc2 !important;
+    }
+}

@@ -1,0 +1,6 @@
+#%PAM-1.0
+# Password check for the lock screen, with the usual faillock protection.
+auth       required                    pam_faillock.so  preauth
+auth       [success=1 default=bad]     pam_unix.so      nullok
+auth       [default=die]               pam_faillock.so  authfail
+auth       required                    pam_faillock.so  authsucc

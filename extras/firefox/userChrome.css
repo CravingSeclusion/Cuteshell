@@ -1,0 +1,221 @@
+/* cuteshell: cutecore Firefox. Installed by scripts/theme.py while cuteshell is the shell,
+   emptied again by `theme.py --restore`. The bow sticker path is filled in by theme.py. */
+
+:root {
+    --cute-cream: #fffafd;
+    --cute-petal: #fdeef6;
+    --cute-line: #e3c6e4;
+    --cute-lilac: #d9b8de;
+    --cute-mauve: #c99bd4;
+    --cute-plum: #7a4f86;
+    --cute-rose: #c07aa6;
+    --cute-candy: #fbd6e7;
+    --cute-pink: #ef9fc2;
+    --cute-star: #e0a54d;
+
+    /* Firefox's own theme variables, so popups, fields and buttons follow along */
+    --toolbar-bgcolor: var(--cute-cream) !important;
+    --toolbar-color: var(--cute-plum) !important;
+    --lwt-accent-color: var(--cute-petal) !important;
+    --lwt-text-color: var(--cute-plum) !important;
+    --toolbox-bgcolor: var(--cute-petal) !important;
+    --toolbox-bgcolor-inactive: var(--cute-petal) !important;
+    --toolbox-textcolor: var(--cute-plum) !important;
+    --toolbar-field-background-color: #fff !important;
+    --toolbar-field-focus-background-color: #fff !important;
+    --toolbar-field-color: var(--cute-plum) !important;
+    --toolbar-field-focus-color: var(--cute-plum) !important;
+    --toolbar-field-border-color: var(--cute-mauve) !important;
+    --toolbar-field-focus-border-color: var(--cute-pink) !important;
+    --tab-selected-bgcolor: var(--cute-candy) !important;
+    --tab-selected-textcolor: var(--cute-plum) !important;
+    --tab-border-radius: 999px !important;
+    --toolbarbutton-border-radius: 999px !important;
+    --toolbarbutton-icon-fill: var(--cute-plum) !important;
+    --toolbarbutton-hover-background: var(--cute-petal) !important;
+    --toolbarbutton-active-background: var(--cute-candy) !important;
+    --urlbar-icon-border-radius: 999px !important;
+    --toolbarseparator-color: var(--cute-line) !important;
+    --chrome-content-separator-color: var(--cute-line) !important;
+    --focus-outline-color: var(--cute-pink) !important;
+    --arrowpanel-background: var(--cute-cream) !important;
+    --arrowpanel-color: var(--cute-plum) !important;
+    --arrowpanel-border-color: var(--cute-line) !important;
+    --arrowpanel-border-radius: 22px !important;
+    --panel-item-hover-bgcolor: var(--cute-petal) !important;
+    --panel-item-active-bgcolor: var(--cute-candy) !important;
+    --menu-background-color: var(--cute-cream) !important;
+    --menu-color: var(--cute-plum) !important;
+    --menu-border-color: var(--cute-line) !important;
+    --menuitem-hover-background-color: var(--cute-petal) !important;
+    --sidebar-background-color: var(--cute-cream) !important;
+    --sidebar-text-color: var(--cute-plum) !important;
+    accent-color: var(--cute-pink) !important;
+}
+
+#main-window,
+menupopup,
+panel {
+    font-family: "Quicksand", sans-serif !important;
+    font-weight: 600 !important;
+}
+
+/* the whole toolbox is one cloud: petal tabs strip, cream toolbar, lilac edge */
+#navigator-toolbox {
+    background: var(--cute-petal) !important;
+    border-bottom: 3px solid var(--cute-line) !important;
+}
+
+#TabsToolbar,
+#nav-bar,
+#PersonalToolbar {
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+#nav-bar {
+    background: var(--cute-cream) !important;
+    border-top: 2px dashed var(--cute-lilac) !important;
+}
+
+/* a little star before the toolbar buttons, and a bow in the tabs strip */
+#nav-bar::before {
+    content: "✦";
+    align-self: center;
+    margin-inline: 10px 2px;
+    color: var(--cute-star);
+    font-size: 14px;
+}
+
+#TabsToolbar-customization-target::after {
+    content: "";
+    align-self: center;
+    width: 30px;
+    height: 30px;
+    margin-inline: 6px;
+    background: url("@ASSETS@/stickers/bow.png") center / contain no-repeat;
+    pointer-events: none;
+}
+
+/* tabs: puffy pills, the selected one pink with a heart */
+.tabbrowser-tab {
+    padding-inline: 3px !important;
+}
+
+.tab-background {
+    border-radius: 999px !important;
+    border: 2px solid var(--cute-line) !important;
+    background: var(--cute-cream) !important;
+    box-shadow: none !important;
+    margin-block: 5px !important;
+    transition: background-color 160ms, border-color 160ms, transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+.tabbrowser-tab:hover:not([selected]) .tab-background {
+    background: #fff !important;
+    border-color: var(--cute-mauve) !important;
+    transform: scale(1.03);
+}
+
+.tabbrowser-tab[selected] .tab-background {
+    background: var(--cute-candy) !important;
+    border-color: var(--cute-pink) !important;
+}
+
+.tab-label {
+    font-family: "Fredoka", sans-serif !important;
+    font-weight: 500 !important;
+    color: var(--cute-plum) !important;
+}
+
+.tabbrowser-tab[selected] .tab-label::before {  /* inside the label: the container is a column and would stack it on top */
+    content: "♡";
+    margin-inline-end: 4px;
+    color: var(--cute-rose);
+    font-weight: 700;
+}
+
+.tab-close-button {
+    border-radius: 999px !important;
+    fill: var(--cute-plum) !important;
+}
+
+/* address bar: a white pill with a stitched outline that turns pink when focused */
+#urlbar-background {
+    border-radius: 999px !important;
+    border: 2px dashed var(--cute-mauve) !important;
+    background: #fff !important;
+    box-shadow: none !important;
+}
+
+#urlbar[focused] > #urlbar-background,
+#urlbar[open] > #urlbar-background {
+    border: 2px solid var(--cute-pink) !important;
+}
+
+#urlbar[open] > #urlbar-background {
+    border-radius: 22px !important;
+}
+
+#urlbar-input {
+    font-family: "Quicksand", sans-serif !important;
+    font-weight: 600 !important;
+    color: var(--cute-plum) !important;
+}
+
+#urlbar-input::placeholder {
+    color: #bda3c6 !important;
+}
+
+.urlbarView-row[selected] .urlbarView-row-inner,
+.urlbarView-row:hover .urlbarView-row-inner {
+    background: var(--cute-petal) !important;
+    border-radius: 14px !important;
+}
+
+/* toolbar buttons are round puffs */
+toolbarbutton {
+    --toolbarbutton-inner-padding: 7px;
+}
+
+toolbarbutton:hover > .toolbarbutton-icon,
+toolbarbutton:hover > .toolbarbutton-badge-stack {
+    transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    transform: scale(1.08);
+}
+
+/* menus and panels: cream clouds with a lilac edge */
+menupopup::part(content),
+panel::part(content) {
+    background: var(--cute-cream) !important;
+    color: var(--cute-plum) !important;
+    border: 2px solid var(--cute-line) !important;
+    border-radius: 18px !important;
+}
+
+menupopup > menuitem,
+menupopup > menu {
+    border-radius: 10px !important;
+}
+
+menuseparator {
+    border-top: 2px dotted var(--cute-lilac) !important;
+}
+
+/* bookmarks bar */
+#PersonalToolbar toolbarbutton.bookmark-item {
+    border-radius: 999px !important;
+    font-family: "Fredoka", sans-serif !important;
+}
+
+/* the page itself sits in a soft frame */
+#tabbrowser-tabbox {
+    background: var(--cute-petal) !important;
+}
+
+#sidebar-box,
+#sidebar-main {
+    background: var(--cute-cream) !important;
+    border-color: var(--cute-line) !important;
+}

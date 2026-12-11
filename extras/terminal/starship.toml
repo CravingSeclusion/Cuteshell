@@ -1,0 +1,30 @@
+# cuteshell: cutecore starship prompt (picked by cute.fish while cuteshell themes the apps)
+add_newline = true
+format = """[╭─ ♡ ](bold bright-purple)$directory$git_branch$git_status$cmd_duration
+[╰─](bold bright-purple)$character"""
+
+[character]
+success_symbol = "[\\(｡•ᴗ•｡\\) ❥](bold bright-blue)"
+error_symbol = "[\\(｡•́︿•̀｡\\) ✗](bold red)"
+vimcmd_symbol = "[\\(˘ᵕ˘\\) ✎](bold bright-cyan)"
+
+[directory]
+home_symbol = "~"
+truncation_length = 3
+truncation_symbol = "… "
+style = "bold bright-blue"
+read_only = " 🔒"
+format = "[$path]($style)[$read_only]($read_only_style) "
+
+[git_branch]
+symbol = "✿ "
+style = "italic bright-cyan"
+format = "[$symbol$branch]($style) "
+
+[git_status]
+style = "bright-purple"
+format = "([\\[$all_status$ahead_behind\\]]($style) )"
+
+[cmd_duration]
+min_time = 2000
+format = "[⏱ $duration](italic bright-black)"

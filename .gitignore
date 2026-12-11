@@ -1,0 +1,14 @@
+# editor and OS noise
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+
+# qmlls / Qt Creator
+.qmlls.ini
+*.qmlproject.user
+build/
+
+# python
+__pycache__/

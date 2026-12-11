@@ -1,0 +1,295 @@
+/* cuteshell: cutecore Spotify. theme.py adds this block to the spicetify theme's user.css while
+   cuteshell is the shell and removes it on --restore. !important beats the colour watcher's
+   inline --spice-* values, so the pastel palette stays put. */
+
+/* cover-colour backgrounds follow the palette */
+/* Spotify paints artist, album, playlist and Liked Songs pages with a colour set taken from the
+   cover, inline on the element. Point every one of those variables back at the theme. */
+[style*="--background-base"],
+[style*="--text-"] {
+  --background-base: var(--spice-main) !important;
+  --background-base-min-contrast: var(--spice-main-elevated) !important;
+  --background-highlight: var(--spice-main-elevated) !important;
+  --background-press: var(--spice-highlight-elevated) !important;
+  --background-elevated-base: var(--spice-main-elevated) !important;
+  --background-elevated-highlight: var(--spice-highlight-elevated) !important;
+  --background-elevated-press: var(--spice-highlight-elevated) !important;
+  --background-tinted-base: rgba(var(--spice-rgb-text), 0.08) !important;
+  --background-tinted-highlight: rgba(var(--spice-rgb-text), 0.12) !important;
+  --background-tinted-press: rgba(var(--spice-rgb-text), 0.16) !important;
+  --text-base: var(--spice-text) !important;
+  --text-subdued: var(--spice-subtext) !important;
+  --text-bright-accent: var(--spice-button) !important;
+  --text-negative: var(--spice-notification-error) !important;
+  --text-warning: var(--spice-notification) !important;
+  --text-positive: var(--spice-button) !important;
+  --text-announcement: var(--spice-button) !important;
+  --essential-base: var(--spice-text) !important;
+  --essential-subdued: var(--spice-subtext) !important;
+  --essential-bright-accent: var(--spice-button) !important;
+  --essential-negative: var(--spice-notification-error) !important;
+  --essential-warning: var(--spice-notification) !important;
+  --essential-positive: var(--spice-button) !important;
+  --essential-announcement: var(--spice-button) !important;
+  --decorative-base: var(--spice-text) !important;
+  --decorative-subdued: var(--spice-card) !important;
+}
+[class*="mixingBackground"],
+[data-testid$="-page"] [style*="background-color: rgb"],
+[data-testid="entity-header"] [style*="background-color"],
+[data-testid="overscroll-background"] {
+  background: var(--spice-main) !important;
+}
+
+:root {
+    --spice-text: #7a4f86 !important;
+    --spice-subtext: #9473a0 !important;
+    --spice-main: #fffafd !important;
+    --spice-main-elevated: #fdeef6 !important;
+    --spice-highlight: #fbd6e7 !important;
+    --spice-highlight-elevated: #fbd6e7 !important;
+    --spice-sidebar: #fdeef6 !important;
+    --spice-player: #fffafd !important;
+    --spice-card: #fffafd !important;
+    --spice-shadow: #7a4f86 !important;
+    --spice-selected-row: #c07aa6 !important;
+    --spice-button: #ef9fc2 !important;
+    --spice-button-active: #ef9fc2 !important;
+    --spice-button-disabled: #d9b8de !important;
+    --spice-tab-active: #fbd6e7 !important;
+    --spice-notification: #c99bd4 !important;
+    --spice-notification-error: #e0779f !important;
+    --spice-misc: #c99bd4 !important;
+    --spice-rgb-text: 122, 79, 134 !important;
+    --spice-rgb-subtext: 148, 115, 160 !important;
+    --spice-rgb-main: 255, 250, 253 !important;
+    --spice-rgb-main-elevated: 253, 238, 246 !important;
+    --spice-rgb-highlight: 251, 214, 231 !important;
+    --spice-rgb-highlight-elevated: 251, 214, 231 !important;
+    --spice-rgb-sidebar: 253, 238, 246 !important;
+    --spice-rgb-player: 255, 250, 253 !important;
+    --spice-rgb-card: 255, 250, 253 !important;
+    --spice-rgb-shadow: 122, 79, 134 !important;
+    --spice-rgb-selected-row: 192, 122, 166 !important;
+    --spice-rgb-button: 239, 159, 194 !important;
+    --spice-rgb-button-active: 239, 159, 194 !important;
+    --spice-rgb-button-disabled: 217, 184, 222 !important;
+    --spice-rgb-tab-active: 251, 214, 231 !important;
+    --spice-rgb-notification: 201, 155, 212 !important;
+    --spice-rgb-notification-error: 224, 119, 159 !important;
+    --spice-rgb-misc: 201, 155, 212 !important;
+}
+
+/* fonts: Fredoka for titles, Quicksand for the rest */
+body,
+button,
+input,
+.encore-text {
+    font-family: "Quicksand", var(--encore-body-font-stack, sans-serif) !important;
+    font-weight: 600;
+}
+
+h1,
+h2,
+.encore-text-headline-large,
+.encore-text-headline-medium,
+.encore-text-title-large,
+.encore-text-title-medium,
+.encore-text-title-small,
+.main-entityHeader-title,
+.main-trackInfo-name {
+    font-family: "Fredoka", var(--encore-title-font-stack, sans-serif) !important;
+}
+
+/* the window background is the pastel sky, the panels are clouds on it */
+body,
+.Root__top-container {
+    background: linear-gradient(180deg, #c4b3ec 0%, #f2c4de 70%, #f9dbe8 100%) !important;
+}
+
+#Desktop_LeftSidebar_Id,
+#main-view,
+#Desktop_PanelContainer_Id {
+    background-color: #fffafd !important;
+    border: 3px solid #e3c6e4 !important;
+    border-radius: 26px !important;
+    overflow: hidden;
+}
+
+/* the player bar: a cloud pill along the bottom */
+.Root__now-playing-bar,
+[data-testid="now-playing-bar"] {
+    background: transparent !important;
+}
+
+[data-testid="now-playing-bar"] > div:first-child {
+    background: #fffafd !important;
+    border: 3px solid #e3c6e4 !important;
+    border-radius: 999px !important;
+    padding-inline: 18px !important;
+}
+
+/* the "playing on another device" strip under the player */
+[data-testid="now-playing-bar"] > div.encore-bright-accent-set,
+[data-testid="now-playing-bar"] > div.encore-bright-accent-set * {
+    background: #fbd6e7 !important;
+    color: #7a4f86 !important;
+    border-radius: 999px !important;
+    margin-top: 4px;
+}
+
+/* lyrics card: pastel instead of a dark cover colour */
+[data-testid="lyrics-npv-section"] {
+    background-color: #fdeef6 !important;
+    border: 2px dashed #d9b8de !important;
+    border-radius: 22px !important;
+    --lyrics-color-active: #7a4f86 !important;
+    --lyrics-color-inactive: #c07aa6 !important;
+}
+
+[data-testid="lyrics-npv-section"] h2,
+[data-testid="lyrics-npv-section"] * {
+    color: #7a4f86 !important;
+}
+
+/* progress bar: pink fill, a heart for the knob */
+.x-progressBar-fillColor {
+    background-color: #f2a7c8 !important;
+}
+
+.x-progressBar-sliderArea,
+.x-progressBar-progressBarBg {
+    --bg-color: #f3e1f0 !important;
+    background-color: #f3e1f0 !important;
+    border-radius: 999px !important;
+}
+
+.progress-bar__slider {
+    background: none !important;
+    box-shadow: none !important;
+    width: 14px !important;
+    height: 14px !important;
+}
+
+.progress-bar__slider::before {
+    content: "♥";
+    display: block;
+    margin-top: -5px;
+    color: #ef9fc2;
+    font-size: 16px;
+    line-height: 1;
+}
+
+/* the big play button: a pink puff that swells on hover */
+.main-playButton-PlayButton button span,
+[data-testid="control-button-playpause"] {
+    background-color: #ef9fc2 !important;
+    color: #fff !important;
+    box-shadow: 0 0 0 3px #fbd6e7 !important;
+    transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+}
+
+[data-testid="control-button-playpause"]:hover {
+    transform: scale(1.08) !important;
+}
+
+/* track rows: rounded, petal on hover, candy when selected */
+.main-trackList-trackListRow {
+    border-radius: 16px !important;
+}
+
+.main-trackList-trackListRow:hover {
+    background-color: #fdeef6 !important;
+}
+
+.main-trackList-trackListRow[aria-selected="true"],
+.main-trackList-selected {
+    background-color: #fbd6e7 !important;
+}
+
+.main-trackList-trackListHeaderRow {
+    border-bottom: 2px dashed #d9b8de !important;
+}
+
+/* cards and covers: rounded cloud tiles with a lilac edge */
+.main-card-card,
+[data-encore-id="card"] {
+    background: #fffafd !important;
+    border: 2px solid #e3c6e4 !important;
+    border-radius: 22px !important;
+    transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1), background-color 160ms !important;
+}
+
+.main-card-card:hover,
+[data-encore-id="card"]:hover {
+    background: #fdeef6 !important;
+    transform: translateY(-2px);
+}
+
+.main-image-image,
+.main-cardImage-image,
+.main-entityHeader-image {
+    border-radius: 16px !important;
+}
+
+/* search and filter chips: white pills with a stitched outline */
+.main-topBar-searchBar,
+[data-testid="search-input"],
+form[role="search"] input {
+    background-color: #fff !important;
+    border: 2px dashed #c99bd4 !important;
+    border-radius: 999px !important;
+    color: #7a4f86 !important;
+}
+
+[role="search"]:focus-within input,
+.main-topBar-searchBar:focus {
+    border-style: solid !important;
+    border-color: #ef9fc2 !important;
+}
+
+.encore-text-body-small-bold,
+[data-encore-id="chip"] span,
+.search-searchCategory-categoryGrid a {
+    border-radius: 999px !important;
+}
+
+[data-encore-id="chip"] span {
+    background-color: #fdeef6 !important;
+    border: 2px solid #e3c6e4 !important;
+    color: #7a4f86 !important;
+}
+
+[data-encore-id="chip"][aria-checked="true"] span {
+    background-color: #fbd6e7 !important;
+    border-color: #ef9fc2 !important;
+}
+
+/* context menus and tooltips */
+.main-contextMenu-menu,
+#context-menu ul,
+.main-contextMenu-tippy {
+    background: #fffafd !important;
+    border: 2px solid #e3c6e4 !important;
+    border-radius: 18px !important;
+}
+
+.main-contextMenu-menuItemButton:hover {
+    background: #fdeef6 !important;
+    border-radius: 10px !important;
+}
+
+/* a sparkle after the page heading */
+.main-entityHeader-title h1::after {
+    content: " ✦";
+    color: #e0a54d;
+    font-size: 0.5em;
+    vertical-align: super;
+}
+
+/* scrollbars in lilac */
+.os-scrollbar-handle,
+.os-theme-spotify.os-host-transition > .os-scrollbar-vertical > .os-scrollbar-track > .os-scrollbar-handle {
+    background: #d9b8de !important;
+    border-radius: 999px !important;
+}
